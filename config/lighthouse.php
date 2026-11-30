@@ -1,4 +1,10 @@
-<?php declare(strict_types=1);
+<?php
+
+declare(strict_types=1);
+
+use Laravel\Sanctum\Http\Middleware\EnsureFrontendRequestsAreStateful;
+use Nuwave\Lighthouse\Http\Middleware\AcceptJson;
+use Nuwave\Lighthouse\Http\Middleware\AttemptAuthentication;
 
 return [
     /*
@@ -27,18 +33,9 @@ return [
          * Make sure to return spec-compliant responses in case an error is thrown.
          */
         'middleware' => [
-            // Ensures the request is not vulnerable to cross-site request forgery.
-            // Nuwave\Lighthouse\Http\Middleware\EnsureXHR::class,
-
-            // Always set the `Accept: application/json` header.
-            Nuwave\Lighthouse\Http\Middleware\AcceptJson::class,
-
-            // Logs in a user if they are authenticated.
-            // In contrast to Laravel's 'auth' middleware, this delegates auth and permission checks to the field level.
-            Nuwave\Lighthouse\Http\Middleware\AttemptAuthentication::class,
-
-            // Logs every incoming GraphQL query.
-            // Nuwave\Lighthouse\Http\Middleware\LogGraphQLQueries::class,
+            EnsureFrontendRequestsAreStateful::class,
+            AcceptJson::class,
+            AttemptAuthentication::class,
         ],
 
         /*
@@ -60,7 +57,7 @@ return [
     |
     */
 
-    'guards' => null,
+    'guards' => ['sanctum'],
 
     /*
     |--------------------------------------------------------------------------

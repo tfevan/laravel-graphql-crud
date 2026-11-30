@@ -1,0 +1,9 @@
+parameters:
+    paths:
+        - app
+        - routes
+        - database
+    level: 6
+    ignoreErrors:
+        -
+            identifier: missingType.iterableValue
