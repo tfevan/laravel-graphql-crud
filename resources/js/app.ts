@@ -1,8 +1,10 @@
-import { provideApolloClient } from "@vue/apollo-composable";
-import { createApp } from "vue";
-import App from "@/App.vue";
-import { apolloClient } from "@/lib/apollo";
+import { provideApolloClient } from '@vue/apollo-composable'
+import { createPinia } from 'pinia'
+import { createApp } from 'vue'
+import App from '@/App.vue'
+import { apolloClient } from '@/lib/apollo'
+import { router } from '@/router'
 
-provideApolloClient(apolloClient);
+provideApolloClient(apolloClient)
 
-createApp(App).mount("#app");
+createApp(App).use(createPinia()).use(router).mount('#app')
