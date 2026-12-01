@@ -1,0 +1,36 @@
+enum ItemStatus {
+    DRAFT @enum(value: "draft")
+    ACTIVE @enum(value: "active")
+    ARCHIVED @enum(value: "archived")
+}
+
+type Item {
+    id: ID!
+    title: String!
+    description: String
+    status: ItemStatus!
+    createdAt: DateTime! @rename(attribute: "created_at")
+    updatedAt: DateTime! @rename(attribute: "updated_at")
+}
+
+input ItemInput {
+    title: String! @rules(apply: ["required", "string", "max:255"])
+    description: String @rules(apply: ["nullable", "string", "max:2000"])
+    status: ItemStatus! = DRAFT
+}
+
+extend type Query {
+    items: [Item!]! @guard @field(resolver: "App\\GraphQL\\Queries\\Items")
+}
+
+extend type Mutation {
+    createItem(input: ItemInput! @spread): Item!
+        @guard
+        @field(resolver: "App\\GraphQL\\Mutations\\CreateItem")
+
+    updateItem(id: ID!, input: ItemInput! @spread): Item!
+        @guard
+        @field(resolver: "App\\GraphQL\\Mutations\\UpdateItem")
+
+    deleteItem(id: ID!): Boolean! @guard @field(resolver: "App\\GraphQL\\Mutations\\DeleteItem")
+}

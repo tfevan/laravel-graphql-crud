@@ -6,14 +6,12 @@ namespace App\Actions\Auth;
 
 use App\Exceptions\InvalidCredentialsException;
 use App\Models\User;
+use Illuminate\Auth\SessionGuard;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
 final readonly class LoginUser
 {
-    /**
-     * Create the action with its dependencies.
-     */
     public function __construct(private Request $request)
     {
     }
@@ -23,7 +21,10 @@ final readonly class LoginUser
      */
     public function execute(string $email, string $password): User
     {
-        if (! Auth::guard('web')->attempt(['email' => $email, 'password' => $password])) {
+        /** @var SessionGuard $guard */
+        $guard = Auth::guard('web');
+
+        if (! $guard->attempt(['email' => $email, 'password' => $password])) {
             throw new InvalidCredentialsException();
         }
 
