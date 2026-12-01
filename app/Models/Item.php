@@ -15,6 +15,8 @@ class Item extends Model
 
     /**
      * Get the user that owns the item.
+     *
+     * @return BelongsTo<User, $this>
      */
     public function user(): BelongsTo
     {

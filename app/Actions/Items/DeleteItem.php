@@ -14,7 +14,11 @@ final readonly class DeleteItem
      */
     public function execute(User $user, string $id): void
     {
-        $item = $user->items()->find($id) ?? throw new ItemNotFoundException();
+        $item = $user->items()->find($id);
+
+        if ($item === null) {
+            throw new ItemNotFoundException();
+        }
 
         $item->delete();
     }

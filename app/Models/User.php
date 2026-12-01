@@ -16,7 +16,10 @@ use Laravel\Sanctum\HasApiTokens;
 class User extends Authenticatable
 {
     use HasApiTokens;
+
+    /** @use HasFactory<\Database\Factories\UserFactory> */
     use HasFactory;
+
     use Notifiable;
 
     /**
@@ -34,6 +37,8 @@ class User extends Authenticatable
 
     /**
      * Get the items owned by the user.
+     *
+     * @return HasMany<Item, $this>
      */
     public function items(): HasMany
     {

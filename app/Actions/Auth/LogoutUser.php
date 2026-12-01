@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Actions\Auth;
 
+use Illuminate\Auth\SessionGuard;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -21,7 +22,10 @@ final readonly class LogoutUser
      */
     public function execute(): void
     {
-        Auth::guard('web')->logout();
+        /** @var SessionGuard $guard */
+        $guard = Auth::guard('web');
+
+        $guard->logout();
 
         $this->request->session()->invalidate();
         $this->request->session()->regenerateToken();

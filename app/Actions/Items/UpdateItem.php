@@ -20,6 +20,7 @@ final readonly class UpdateItem
         ?string $description,
         string $status
     ): Item {
+        /** @var Item $item */
         $item = $user->items()->find($id) ?? throw new ItemNotFoundException();
 
         $item->update([

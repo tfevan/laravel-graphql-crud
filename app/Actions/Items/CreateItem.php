@@ -18,10 +18,13 @@ final readonly class CreateItem
         ?string $description,
         string $status
     ): Item {
-        return $user->items()->create([
+        /** @var Item $item */
+        $item = $user->items()->create([
             'title' => $title,
             'description' => $description,
             'status' => $status,
         ]);
+
+        return $item;
     }
 }
