@@ -6,11 +6,12 @@ namespace Tests\Feature\Auth;
 
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Testing\TestResponse;
+use Tests\Concerns\InteractsWithGraphQL;
 use Tests\TestCase;
 
 final class AuthenticationTest extends TestCase
 {
+    use InteractsWithGraphQL;
     use RefreshDatabase;
 
     private const string REGISTER = <<<'GRAPHQL'
@@ -24,18 +25,6 @@ final class AuthenticationTest extends TestCase
             login(input: $input) { id name email }
         }
         GRAPHQL;
-
-    /**
-     * Send a GraphQL request the way the first-party SPA does.
-     */
-    private function sendGraphQL(string $query, array $variables = []): TestResponse
-    {
-        return $this->postJson(
-            '/graphql',
-            ['query' => $query, 'variables' => $variables],
-            ['Origin' => config('app.url')],
-        );
-    }
 
     /**
      * A new user can register and is signed in.
